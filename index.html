@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EngMaster - Latihan Soal Bahasa Inggris</title>
+    <!-- Google Fonts: Inter for clean UI -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Background Decoration -->
+    <div class="bg-shape bg-shape-1"></div>
+    <div class="bg-shape bg-shape-2"></div>
+
+    <div class="app-container">
+        
+        <!-- Navbar -->
+        <header id="navbar" class="hidden">
+            <div class="logo">Eng<span>Master</span></div>
+            <div class="user-info">
+                <span id="user-display-name">Siswa</span>
+                <button id="btn-logout" class="btn-text">Logout</button>
+            </div>
+        </header>
+
+        <!-- PAGE: LOGIN -->
+        <section id="page-login" class="page active">
+            <div class="login-card glass-panel">
+                <div class="login-header">
+                    <h1>Eng<span>Master</span></h1>
+                    <p>Platform Latihan Bahasa Inggris Fase E & F</p>
+                </div>
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="username">Nama Lengkap</label>
+                        <input type="text" id="username" placeholder="Masukkan nama Anda..." required>
+                    </div>
+                    <div class="form-group">
+                        <label for="role">Role</label>
+                        <select id="role">
+                            <option value="student">Siswa</option>
+                            <option value="teacher">Guru</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary w-full">Masuk</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- PAGE: HOME -->
+        <section id="page-home" class="page hidden">
+            <div class="home-header">
+                <h2>Selamat datang, <span id="welcome-name"></span>! 👋</h2>
+                <p>Pilih fase dan topik untuk mulai berlatih.</p>
+            </div>
+
+            <div class="phase-selector">
+                <div class="phase-card glass-panel" data-phase="E">
+                    <div class="phase-icon">E</div>
+                    <h3>Fase E (Kelas X)</h3>
+                    <p>Fokus: Descriptive Text</p>
+                    <button class="btn-secondary btn-start-phase" data-phase="E">Mulai Latihan</button>
+                </div>
+                <div class="phase-card glass-panel" data-phase="F">
+                    <div class="phase-icon">F</div>
+                    <h3>Fase F (Kelas XI-XII)</h3>
+                    <p>Fokus: Analytical Exposition</p>
+                    <button class="btn-secondary btn-start-phase" data-phase="F">Mulai Latihan</button>
+                </div>
+            </div>
+
+            <div class="history-section glass-panel mt-4">
+                <h3>Riwayat Latihan Terakhir</h3>
+                <div id="history-list">
+                    <!-- History items will be populated here -->
+                    <p class="text-muted text-center" id="no-history">Belum ada riwayat.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- PAGE: QUIZ -->
+        <section id="page-quiz" class="page hidden">
+            <div class="quiz-header">
+                <div class="quiz-meta">
+                    <span class="badge" id="quiz-phase-badge">Fase E</span>
+                    <span class="quiz-topic" id="quiz-topic-title">Descriptive Text</span>
+                </div>
+                <div class="quiz-progress">
+                    <span id="question-counter">Soal 1 dari 5</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="quiz-progress-bar"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="quiz-container glass-panel">
+                <div id="question-text" class="question-text">
+                    <!-- Question will appear here -->
+                </div>
+                <div id="options-container" class="options-container">
+                    <!-- Options will be generated here -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="btn-prev" class="btn-secondary hidden">Sebelumnya</button>
+                <button id="btn-next" class="btn-primary" disabled>Selanjutnya</button>
+                <button id="btn-submit" class="btn-success hidden">Selesaikan</button>
+            </div>
+        </section>
+
+        <!-- PAGE: RESULT -->
+        <section id="page-result" class="page hidden">
+            <div class="result-card glass-panel text-center">
+                <div class="score-circle">
+                    <span id="final-score">0</span>
+                </div>
+                <h2 id="result-message">Kerja Bagus!</h2>
+                <p>Kamu telah menyelesaikan latihan <strong id="result-topic"></strong>.</p>
+                
+                <div class="result-stats">
+                    <div class="stat-box">
+                        <span class="stat-val" id="stat-correct">0</span>
+                        <span class="stat-label">Benar</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-val" id="stat-wrong">0</span>
+                        <span class="stat-label">Salah</span>
+                    </div>
+                </div>
+
+                <div class="result-actions">
+                    <button id="btn-review" class="btn-secondary">Lihat Pembahasan</button>
+                    <button id="btn-back-home" class="btn-primary">Kembali ke Home</button>
+                </div>
+            </div>
+
+            <!-- Review Section (Hidden by default) -->
+            <div id="review-section" class="review-container hidden mt-4">
+                <h3>Pembahasan</h3>
+                <div id="review-list">
+                    <!-- Review items will be generated here -->
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
